@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
 import { ArrowUpRight, Command, Compass, Package, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import OrbitalScene from "./components/OrbitalScene";
 
 const categories = [
   { name: "Creative tools", count: "Explore collection", icon: Sparkles },
@@ -8,25 +9,6 @@ const categories = [
   { name: "Business systems", count: "Work with clarity", icon: Compass },
 ];
 
-function OrbitalScene() {
-  return (
-    <div className="orbital-scene" aria-label="Abstract illuminated 3D orbital sculpture">
-      <div className="scene-grid" />
-      <div className="scene-halo" />
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
-      <div className="orbit orbit-three" />
-      <div className="core">
-        <div className="core-glint" />
-      </div>
-      <div className="scene-dust dust-a" />
-      <div className="scene-dust dust-b" />
-      <div className="scene-dust dust-c" />
-      <div className="scene-caption caption-left">SYSTEM / 001</div>
-      <div className="scene-caption caption-right">DIGITAL MATTER</div>
-    </div>
-  );
-}
 
 function Home() {
   return (
