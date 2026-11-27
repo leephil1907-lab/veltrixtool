@@ -5,8 +5,10 @@
   "packageManager": "pnpm@10.12.1",
   "scripts": {
     "dev": "pnpm --filter @veltrix/web dev",
-    "build": "pnpm --filter @veltrix/web build",
-    "typecheck": "pnpm --filter @veltrix/web typecheck",
-    "lint": "pnpm --filter @veltrix/web lint"
+    "build": "pnpm --filter @veltrix/web build && pnpm --filter @veltrix/api build",
+    "typecheck": "pnpm --filter @veltrix/web typecheck && pnpm --filter @veltrix/api build",
+    "lint": "pnpm --filter @veltrix/web lint",
+    "migrate": "pnpm --filter @veltrix/api migrate",
+    "start": "pnpm --filter @veltrix/api migrate && pnpm --filter @veltrix/api start"
   }
 }
