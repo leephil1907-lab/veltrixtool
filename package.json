@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "dev": "pnpm --filter @veltrix/web dev",
+    "dev": "pnpm --parallel --filter @veltrix/web --filter @veltrix/api dev",
     "build": "pnpm --filter @veltrix/web build && pnpm --filter @veltrix/api build",
     "typecheck": "pnpm --filter @veltrix/web typecheck && pnpm --filter @veltrix/api build",
     "lint": "pnpm --filter @veltrix/web lint",
