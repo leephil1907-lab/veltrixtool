@@ -1,40 +1,34 @@
-# Veltrix
+# VELTRIX
 
-**A cinematic digital marketplace and software platform.**
+A cinematic digital marketplace with a customer portal and protected administration layer.
 
-Veltrix is being built as a production-oriented marketplace with a public storefront, authenticated customer application, and protected administration console. The visual direction is inspired by the Dreamforgex sample: cinematic 3D scenes, intentional motion, layered depth, and a premium dark interface.
+## Stack
+- React + TypeScript + Vite storefront
+- Express API with server-side validation and session authentication
+- Render Managed PostgreSQL (primary database)
+- Argon2id password hashing; opaque, hashed session tokens in HttpOnly cookies
+- Versioned SQL migrations in `db/migrations`
 
-## Product surfaces
+## Local setup
+1. Install Node.js 20+ and pnpm 10.
+2. Run `pnpm install`.
+3. Copy `.env.example` to `.env` and set `DATABASE_URL`.
+4. Run `pnpm migrate`.
+5. Run `pnpm dev` from `apps/web` and `pnpm --filter @veltrix/api dev` in a second terminal.
 
-- **Marketplace:** discovery, categories, search, product detail pages, pricing, checkout.
-- **Customer portal:** profile, orders, wallet ledger, transactions, entitlements, downloads, support, notifications.
-- **Admin console:** products, categories, customers, orders, payment reconciliation, refunds, content, support, reporting, audit logs.
-- **Platform services:** Supabase Auth and PostgreSQL, row-level security, storage, payment webhooks, secure digital delivery.
+## Render deployment
+Deploy the repository as a Node web service in Frankfurt.
+- Build: `corepack enable && pnpm install --no-frozen-lockfile && pnpm build`
+- Start: `pnpm start`
+- Health check: `/api/health`
+- Set `DATABASE_URL` to the Render Postgres **internal** connection string in the service's secret environment variables.
+- Set `NODE_ENV=production`.
+- Keep database credentials server-side; never prefix them with `VITE_`.
 
-## Engineering principles
+The start command applies pending versioned migrations before starting the API. Migrations are transactional and tracked in `schema_migrations`.
 
-- Real data and real integrations; no fake checkout, fabricated metrics, or non-functional controls.
-- Secure-by-default authorization and server-side validation.
-- Immutable financial ledger entries and idempotent payment processing.
-- Signed, expiring download URLs and explicit product entitlements.
-- Responsive layouts, accessible contrast, keyboard support, and reduced-motion support.
-- 3D and scroll effects are purposeful, progressively enhanced, and performance-aware.
-- The catalogue is limited to legitimate, authorized digital products and services.
-
-## Planned stack
-
-- React, TypeScript, Vite
-- Tailwind CSS, Framer Motion, GSAP / ScrollTrigger
-- Three.js / React Three Fiber for selected cinematic scenes
-- Supabase Auth, PostgreSQL, Storage, and Edge Functions
-- Vitest, Testing Library, and Playwright
-
-## Repository status
-
-Milestone 1 — repository foundation and architecture.
-
-Implementation will be added in staged, reviewable commits. Secrets must only be configured in deployment or local environment variables; never commit credentials.
-
-## Local development
-
-Setup instructions will be added with the application workspace in the next foundation commit.
+## Security notes
+- Public registration creates customer accounts only. Admin role assignment must be done through a controlled database/admin bootstrap process.
+- Financial records must only be written by trusted server-side payment workflows after provider verification.
+- Product files must live in private object storage; do not store downloadable assets on the ephemeral web-service filesystem.
+- Payment provider, email, object storage and admin tooling remain integration milestones; no fake checkout or seeded demo products are enabled.
