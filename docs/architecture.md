@@ -1,42 +1,23 @@
-# Veltrix architecture
+# VELTRIX architecture
 
-## Application boundaries
+## Runtime
+- `apps/web`: React/Vite public storefront and customer/admin UI.
+- `apps/api`: Express API, server-side auth, request validation and database access.
+- `db/migrations`: versioned PostgreSQL schema applied by the API start command.
+- Render Managed PostgreSQL is the source of truth. The database is private; connect over Render's internal network.
 
-- `apps/web`: public storefront, customer application, and protected admin UI. Routes are separated by layout and authorization boundary.
-- `supabase/migrations`: reviewed, versioned PostgreSQL schema and RLS policies.
-- `supabase/functions`: trusted server-side workflows such as payment webhook verification and signed delivery.
-- `packages/*`: shared types, schemas, and utilities as the platform grows.
+## Security boundaries
+1. The browser never receives database credentials.
+2. Passwords are hashed with Argon2id; session tokens are random opaque values and only SHA-256 hashes are stored.
+3. Session cookies are HttpOnly and Secure in production.
+4. Registration only creates customer roles. Admin privileges are never accepted from client input.
+5. Catalogue queries expose active products only.
+6. Financial ledger writes and payment state transitions must be implemented only in trusted server workflows after payment-provider verification.
+7. Download authorization must check entitlements before issuing short-lived object-storage URLs.
+8. Rate limits protect authentication endpoints; all input is validated server-side.
 
-## Trust boundaries
+## Data domains
+Identity, sessions, profiles, roles, categories, products, versions, orders, order items, payment attempts, wallet accounts, immutable wallet transactions, entitlements, download events, support, notifications and audit logs.
 
-1. The browser uses the Supabase publishable/anon key only.
-2. Supabase Auth identifies users. Authorization is enforced by PostgreSQL RLS and trusted server-side functions, not by hidden UI controls.
-3. Admin role assignment is restricted to trusted service-side operations.
-4. Payment status is updated only after server-side verification of provider signatures and transaction references.
-5. Wallet movements are append-only ledger entries. A displayed balance is derived from ledger/account state, never trusted from a client-submitted amount.
-6. Downloads require a valid entitlement and short-lived signed storage URL.
-7. Product files are private by default. Public catalogue imagery may use a separate public bucket.
-
-## Main domains
-
-- Identity and access
-- Catalogue and product versions
-- Orders and order items
-- Payment attempts and provider events
-- Wallet accounts and immutable transactions
-- Entitlements and secure downloads
-- Support tickets and messages
-- Notifications and audit trail
-
-## Visual architecture
-
-The public storefront is the expressive layer: a restrained cinematic hero, spatial depth, carefully choreographed motion, and selective 3D. Customer and admin surfaces prioritize information density, clarity, accessibility, and speed. All motion respects `prefers-reduced-motion`.
-
-## Delivery sequence
-
-1. Repository and UI foundation.
-2. Supabase project selection, schema application, and auth.
-3. Catalogue backed by real database records.
-4. Customer account, orders, entitlements, and support.
-5. Payment provider integration with verified webhooks.
-6. Admin operations, audit trail, security testing, and deployment.
+## Remaining integration gates
+Payment provider and webhook verification, transactional email, private object storage, admin bootstrap procedure, full customer/admin route coverage, and automated integration/e2e/security tests.
