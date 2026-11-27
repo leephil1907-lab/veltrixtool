@@ -260,14 +260,14 @@ create policy "Admins manage order items" on public.order_items for all to authe
 
 create policy "Customers read own payments" on public.payments for select to authenticated
   using (user_id = (select auth.uid()) or public.has_role('admin'));
-create policy "Admins read payments" on public.payments for all to authenticated
-  using (public.has_role('admin')) with check (public.has_role('admin'));
+create policy "Admins read payments" on public.payments for select to authenticated
+  using (public.has_role('admin'));
 create policy "Customers read own wallet account" on public.wallet_accounts for select to authenticated
   using (user_id = (select auth.uid()) or public.has_role('admin'));
 create policy "Customers read own wallet transactions" on public.wallet_transactions for select to authenticated
   using (user_id = (select auth.uid()) or public.has_role('admin'));
-create policy "Admins read wallet transactions" on public.wallet_transactions for all to authenticated
-  using (public.has_role('admin')) with check (public.has_role('admin'));
+create policy "Admins read wallet transactions" on public.wallet_transactions for select to authenticated
+  using (public.has_role('admin'));
 
 create policy "Customers read own entitlements" on public.entitlements for select to authenticated
   using (user_id = (select auth.uid()) or public.has_role('admin'));
