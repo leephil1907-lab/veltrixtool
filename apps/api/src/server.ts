@@ -1,5 +1,6 @@
 import "dotenv/config";
 import crypto from "node:crypto";
+import path from "node:path";
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -108,6 +109,9 @@ async function createSession(userId: string, res: express.Response) {
   await pool.query("insert into sessions(user_id,token_hash,expires_at) values($1,$2,$3)", [userId,hashToken(token),expires]);
   res.cookie(cookieName, token, { httpOnly:true, secure:process.env.NODE_ENV === "production", sameSite:"lax", path:"/", expires });
 }
+
+app.use(express.static(path.resolve("apps/web/dist"), { index: false, maxAge: "1h" }));
+app.get("*", (req, res, next) => { if (req.path.startsWith("/api/")) return next(); res.sendFile(path.resolve("apps/web/dist/index.html")); });
 
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error("API request failed", err);
