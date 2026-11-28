@@ -1,11 +1,11 @@
 import { Link, Route, Routes, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import type { FormEvent } from "react";
 import AdminPanel from "./AdminPanel";
 import { RegisterPage, AdminSetupPage } from "./AuthPages";
 import { ArrowUpRight, Command, Compass, Package, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-import OrbitalScene from "./components/OrbitalScene";
+const OrbitalScene = lazy(() => import("./components/OrbitalScene"));
 
 const categories = [
   { name: "Creative tools", count: "Explore collection", icon: Sparkles },
@@ -54,7 +54,7 @@ function Home() {
           </div>
         </div>
         <div className="hero-visual">
-          <OrbitalScene />
+          <Suspense fallback={<div className="scene-fallback" aria-label="Loading 3D scene" />}><OrbitalScene /></Suspense>
           <div className="floating-note note-top"><span className="note-icon">✳</span><span>TOOLS FOR<br /><b>WHAT'S NEXT</b></span></div>
           <div className="floating-note note-bottom"><span className="signal-bars"><i /><i /><i /><i /></span><span>DESIGNED TO<br /><b>MOVE YOU FORWARD</b></span></div>
         </div>
