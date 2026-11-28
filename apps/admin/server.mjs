@@ -7,6 +7,7 @@ const dist=path.join(root,"dist");
 const upstream=new URL(process.env.VELTRIX_API_ORIGIN||"https://veltrix-jrrg.onrender.com");
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".png":"image/png",".ico":"image/x-icon",".woff2":"font/woff2"};
 const server=http.createServer((req,res)=>{
+  if(req.url==="/healthz"){res.writeHead(200,{"content-type":"application/json"});res.end(JSON.stringify({status:"ok",service:"veltrix-admin"}));return;}
   if(req.url?.startsWith("/api/")){
     const proxy=http.request({protocol:upstream.protocol,hostname:upstream.hostname,port:upstream.port||undefined,path:req.url,method:req.method,headers:{...req.headers,host:upstream.host,origin:undefined,referer:undefined}},remote=>{
       res.writeHead(remote.statusCode||502,remote.headers);remote.pipe(res);
