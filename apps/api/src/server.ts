@@ -190,7 +190,7 @@ app.get("/api/admin/settings",requireAdmin,async(_req,res,next)=>{try{const {row
 app.put("/api/admin/settings/:key",requireAdmin,async(req,res,next)=>{try{const v=z.object({value:z.unknown()}).parse(req.body);const {rows}=await pool.query("insert into site_settings(setting_key,setting_value,updated_by) values($1,$2,$3) on conflict(setting_key) do update set setting_value=excluded.setting_value,updated_by=excluded.updated_by,updated_at=now() returning *",[req.params.key,JSON.stringify(v.value),req.user!.id]);await audit(req.user!.id,"setting.updated","site_setting",req.params.key);res.json({setting:rows[0]});}catch(e){if(e instanceof z.ZodError)return res.status(400).json({error:e.issues[0]?.message});next(e);}});
 app.get("/api/admin/audit",requireAdmin,async(_req,res,next)=>{try{const {rows}=await pool.query("select a.*,u.email as actor_email from audit_logs a left join users u on u.id=a.actor_id order by a.created_at desc limit 300");res.json({events:rows});}catch(e){next(e);}});
 
-app.use(express.static(path.resolve("apps/web/dist"), { index: false, maxAge: "1h" }));
+app.use(express.static(path.resolve(process.cwd(), "../../apps/web/dist"), { index: false, maxAge: "1h" }));
 app.get("*", (req, res, next) => { if (req.path.startsWith("/api/")) return next(); res.sendFile(path.resolve("apps/web/dist/index.html")); });
 
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
