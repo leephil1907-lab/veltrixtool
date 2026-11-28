@@ -1,6 +1,6 @@
 # VELTRIX
 
-A cinematic digital marketplace with a customer portal and protected administration layer.
+A cinematic digital marketplace with a customer portal and a separately deployed administration application.
 
 ## Stack
 - React + TypeScript + Vite storefront
@@ -41,4 +41,4 @@ The start command applies pending versioned migrations before starting the API. 
 3. Sign in at `/login`, then visit `/admin/setup` and enter the bootstrap secret.
 4. The first administrator role is granted to that signed-in account. Bootstrap closes permanently once an administrator exists. Sign in again and open `/admin`.
 
-The administrator API is role-protected. It provides operational controls for products, categories, customers, orders, payment records, support tickets, website pages, announcements, site settings and audit history. Payment refunds and gateway operations remain provider-dependent and must be implemented against the selected payment provider before being exposed as live actions. Store API keys and payment credentials in Render secrets, never in site settings.
+The public storefront does not expose administration routes. The separate `apps/admin` application runs as its own Render service and proxies API requests server-side so the session cookie stays same-origin in the admin browser. The administrator API is role-protected. It provides operational controls for products, categories, customers, orders, payment records, support tickets, website pages, announcements, site settings and audit history. Payment refunds and gateway operations remain provider-dependent and must be implemented against the selected payment provider before being exposed as live actions. Store API keys and payment credentials in Render secrets, never in site settings.
