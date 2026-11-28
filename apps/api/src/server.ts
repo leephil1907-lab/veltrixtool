@@ -194,7 +194,7 @@ app.put("/api/admin/settings/:key",requireAdmin,async(req,res,next)=>{try{const 
 app.get("/api/admin/audit",requireAdmin,async(_req,res,next)=>{try{const {rows}=await pool.query("select a.*,u.email as actor_email from audit_logs a left join users u on u.id=a.actor_id order by a.created_at desc limit 300");res.json({events:rows});}catch(e){next(e);}});
 
 app.use(express.static(path.resolve(process.cwd(), "../../apps/web/dist"), { index: false, maxAge: "1h" }));
-app.get("*", (req, res, next) => { if (req.path.startsWith("/api/")) return next(); res.sendFile(path.resolve("apps/web/dist/index.html")); });
+app.get("*", (req, res, next) => { if (req.path.startsWith("/api/")) return next(); res.sendFile(path.resolve(process.cwd(), "../../apps/web/dist/index.html")); });
 
 app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   console.error("API request failed", err);
