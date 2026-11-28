@@ -1,5 +1,20 @@
 services:
   - type: web
+    name: veltrix-admin
+    runtime: node
+    plan: starter
+    region: frankfurt
+    branch: main
+    buildCommand: pnpm install --no-frozen-lockfile && pnpm --filter @veltrix/admin build
+    startCommand: node apps/admin/server.mjs
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VELTRIX_API_ORIGIN
+        value: https://veltrix-jrrg.onrender.com
+  - type: web
     name: veltrix
     runtime: node
     plan: starter
