@@ -5,7 +5,7 @@
   "packageManager": "pnpm@10.12.1",
   "scripts": {
     "dev": "pnpm --parallel --filter @veltrix/web --filter @veltrix/api dev",
-    "build": "pnpm --filter @veltrix/web build && pnpm --filter @veltrix/api build",
+    "build": "pnpm --filter @veltrix/web build && pnpm --filter @veltrix/api build && pnpm --filter @veltrix/admin build",
     "typecheck": "pnpm --filter @veltrix/web typecheck && pnpm --filter @veltrix/api build",
     "lint": "pnpm --filter @veltrix/web lint",
     "migrate": "pnpm --filter @veltrix/api migrate",
