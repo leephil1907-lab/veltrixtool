@@ -48,3 +48,5 @@
 
 .auth-links{display:flex;justify-content:space-between;gap:12px;font-size:9px;color:#8fa79a}.auth-links a:hover{color:#42d6a4}
 .admin-settings-intro{display:flex;gap:13px;align-items:flex-start;color:#42d6a4;margin-bottom:18px}.admin-settings-intro b{color:#dce8df;font-size:12px}.admin-settings-intro p{color:#91a49a;font-size:10px;line-height:1.7;margin:5px 0}.admin-settings-editor h4{font-size:11px;color:#b7c9bd}.admin-setting-row{padding:12px 0;border-top:1px solid rgba(197,217,205,.1);display:grid;grid-template-columns:130px minmax(0,1fr) 140px;gap:12px;align-items:center;font-size:10px;color:#b6c8bc}.admin-setting-row code{overflow-wrap:anywhere;color:#8ba597}.admin-setting-row small{color:#70877a}
+
+.scene-fallback{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,#087f5b44,transparent 62%);}
