@@ -1,8 +1,7 @@
 import { Link, Route, Routes, useNavigate } from "react-router-dom";
 import { lazy, Suspense, useState } from "react";
 import type { FormEvent } from "react";
-import AdminPanel from "./AdminPanel";
-import { RegisterPage, AdminSetupPage } from "./AuthPages";
+import { RegisterPage } from "./AuthPages";
 import { ArrowUpRight, Command, Compass, Package, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 const OrbitalScene = lazy(() => import("./components/OrbitalScene"));
@@ -109,8 +108,8 @@ function Catalogue() {
 
 function LoginPage() {
   const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [error,setError]=useState(""); const [busy,setBusy]=useState(false); const navigate=useNavigate();
-  async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const response=await fetch("/api/auth/login",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});const data=await response.json();if(!response.ok)throw new Error(data.error??"Sign in failed.");navigate(data.user.role==="admin"?"/admin":"/account");}catch(err){setError(err instanceof Error?err.message:"Unable to sign in.");}finally{setBusy(false);}}
-  return <div className="portal-page"><header className="nav-shell"><Link className="brand" to="/"><span className="brand-mark"><span /></span><span>veltrix<span className="brand-period">.</span></span></Link><Link className="nav-login" to="/">Back to storefront</Link></header><form className="portal-card login-form" onSubmit={submit}><div className="portal-symbol"><ShieldCheck /></div><div className="section-kicker">VELTRIX / SECURE ACCESS</div><h1>Welcome back.</h1><p>Sign in to your customer account or administrator workspace.</p>{error&&<div className="admin-alert error">{error}</div>}<label>Email address<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="button-primary" disabled={busy}>{busy?"Signing in…":"Sign in securely"} <ArrowUpRight size={16}/></button><div className="portal-foot"><ShieldCheck size={14}/> Protected by secure, server-managed sessions.</div><div className="auth-links"><Link to="/register">Create a customer account</Link><Link to="/admin/setup">Owner setup</Link></div></form></div>;
+  async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");try{const response=await fetch("/api/auth/login",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});const data=await response.json();if(!response.ok)throw new Error(data.error??"Sign in failed.");navigate("/account");}catch(err){setError(err instanceof Error?err.message:"Unable to sign in.");}finally{setBusy(false);}}
+  return <div className="portal-page"><header className="nav-shell"><Link className="brand" to="/"><span className="brand-mark"><span /></span><span>veltrix<span className="brand-period">.</span></span></Link><Link className="nav-login" to="/">Back to storefront</Link></header><form className="portal-card login-form" onSubmit={submit}><div className="portal-symbol"><ShieldCheck /></div><div className="section-kicker">VELTRIX / SECURE ACCESS</div><h1>Welcome back.</h1><p>Sign in to your customer account.</p>{error&&<div className="admin-alert error">{error}</div>}<label>Email address<input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="button-primary" disabled={busy}>{busy?"Signing in…":"Sign in securely"} <ArrowUpRight size={16}/></button><div className="portal-foot"><ShieldCheck size={14}/> Protected by secure, server-managed sessions.</div><div className="auth-links"><Link to="/register">Create a customer account</Link><a href="https://veltrix-admin.onrender.com">Administrator access</a></div></form></div>;
 }
 
 export default function App() {
@@ -118,8 +117,6 @@ export default function App() {
     <Route path="/" element={<Home />} />
     <Route path="/login" element={<LoginPage />} />
     <Route path="/register" element={<RegisterPage />} />
-    <Route path="/admin/setup" element={<AdminSetupPage />} />
-    <Route path="/admin/*" element={<AdminPanel />} />
     <Route path="/catalogue/*" element={<Catalogue />} />
     <Route path="*" element={<PortalPage title="Coming into focus." subtitle="This part of Veltrix is being built as a connected application, not a static mock-up." />} />
   </Routes>;
