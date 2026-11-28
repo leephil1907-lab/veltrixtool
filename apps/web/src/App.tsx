@@ -2,6 +2,7 @@ import { Link, Route, Routes, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import AdminPanel from "./AdminPanel";
+import { RegisterPage, AdminSetupPage } from "./AuthPages";
 import { ArrowUpRight, Command, Compass, Package, ShieldCheck, ShoppingBag, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import OrbitalScene from "./components/OrbitalScene";
@@ -116,6 +117,8 @@ export default function App() {
   return <Routes>
     <Route path="/" element={<Home />} />
     <Route path="/login" element={<LoginPage />} />
+    <Route path="/register" element={<RegisterPage />} />
+    <Route path="/admin/setup" element={<AdminSetupPage />} />
     <Route path="/admin/*" element={<AdminPanel />} />
     <Route path="/catalogue/*" element={<Catalogue />} />
     <Route path="*" element={<PortalPage title="Coming into focus." subtitle="This part of Veltrix is being built as a connected application, not a static mock-up." />} />
