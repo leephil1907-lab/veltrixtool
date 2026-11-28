@@ -7,7 +7,7 @@ if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required");
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : undefined, max: 1 });
 try {
   await pool.query("create table if not exists schema_migrations (filename text primary key, applied_at timestamptz not null default now())");
-  const dir = path.resolve("db/migrations");
+  const dir = path.resolve(process.cwd(), "../../db/migrations");
   const files = (await readdir(dir)).filter(f => f.endsWith(".sql")).sort();
   for (const filename of files) {
     const exists = await pool.query("select 1 from schema_migrations where filename=$1", [filename]);
