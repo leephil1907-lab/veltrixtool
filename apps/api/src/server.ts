@@ -103,6 +103,23 @@ app.post("/api/auth/logout", async (req, res, next) => {
 });
 app.get("/api/auth/me", (req, res) => req.user ? res.json({ user:req.user }) : res.status(401).json({ error:"Not signed in" }));
 
+app.post("/api/auth/bootstrap-admin", authLimiter, async (req,res,next) => {
+  try {
+    if (!req.user) return res.status(401).json({error:"Sign in with the account you want to make administrator first."});
+    const configured=process.env.VELTRIX_ADMIN_BOOTSTRAP_TOKEN;
+    if (!configured || configured.length < 32) return res.status(503).json({error:"Administrator bootstrap is not configured. Set VELTRIX_ADMIN_BOOTSTRAP_TOKEN in Render first."});
+    const input=z.object({token:z.string().min(32).max(256)}).parse(req.body);
+    const expected=Buffer.from(configured); const supplied=Buffer.from(input.token);
+    if (expected.length!==supplied.length || !crypto.timingSafeEqual(expected,supplied)) return res.status(403).json({error:"Invalid setup token."});
+    const existing=await pool.query("select 1 from user_roles where role='admin' limit 1");
+    if (existing.rowCount) return res.status(409).json({error:"An administrator has already been provisioned. Bootstrap is permanently closed."});
+    await pool.query("insert into user_roles(user_id,role) values($1,'admin') on conflict do nothing",[req.user.id]);
+    await audit(req.user.id,"admin.bootstrap_completed","user",req.user.id);
+    res.status(201).json({message:"Administrator access granted. Sign in again to refresh your permissions."});
+  } catch(e) { if(e instanceof z.ZodError)return res.status(400).json({error:e.issues[0]?.message}); next(e); }
+});
+
+
 async function createSession(userId: string, res: express.Response) {
   const token = crypto.randomBytes(32).toString("base64url");
   const expires = new Date(Date.now() + sessionDays * 86400000);
